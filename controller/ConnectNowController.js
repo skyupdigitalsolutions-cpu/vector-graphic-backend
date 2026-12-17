@@ -1,9 +1,16 @@
 const ConnectNow = require("../model/connectNow.js");
+const { forwardToBimayantra } = require("../services/bimayantra.js");
 
 const createConnectNow = async (req, res) => {
   try {
     const data = await ConnectNow.create(req.body);
     res.status(201).json({ message: "Submitted successfully", data });
+
+    // Also create a lead in Bimayantra (runs after the reply; a failure there never affects the visitor).
+    forwardToBimayantra(
+      { name: data.name, phone: data.phone, email: data.email, message: data.message },
+      { formName: "Vector Graphics - Connect now", submissionId: data._id },
+    );
   } catch (error) {
     res.status(400).json({ message: error.message });
   }

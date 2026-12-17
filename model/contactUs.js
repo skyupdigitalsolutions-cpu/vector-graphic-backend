@@ -12,7 +12,7 @@ const contactUsschema = new mongoose.Schema(
     },
     company_name: {
       type: String,
-      required: true,
+      default: "",
     },
     email: {
       type: String,
